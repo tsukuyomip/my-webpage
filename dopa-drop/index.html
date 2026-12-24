@@ -431,8 +431,8 @@ function direct(dt) {
   if (c.t < A) { setCam(c.x, slotY - 0.4, 6.5 - c.t * 0.5, 0); if (every('party', 260)) party(40); return 0; }
   if (back < 0) {
     const i = Math.floor(t2 / B), u = t2 / B - i, g = c.targets[i];
-    confetti = []; if (i !== c.cut) { c.cut = i; c.popped = false; cutSound(); }
-    if (u > 0.5 && !c.popped) { c.popped = true; pop(i * 2); shake = 0.35; }
+    confetti = []; if (i !== c.cut) { c.cut = i; c.sounded = false; cutSound(); }
+    if (u > 0.5 && !c.sounded) { c.sounded = true; pop(i * 2); shake = 0.35; }
     split = u; splitR = 1.5; setCam(g.x, g.y, (15 + u * 2) * Math.max(1, Math.min(VW, VH) / 620), [-0.12, 0.12, 0][i]); return 0;
   }
   if (c.cut !== 9) { c.cut = 9; c.popped = false; cutSound(); }
