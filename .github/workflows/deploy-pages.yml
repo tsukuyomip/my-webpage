@@ -90,7 +90,7 @@ jobs:
           npm ci
           npm run build
 
-      - name: Assemble site (root static page + /mixer/ + /make-medley/ + /media-vault/ + /gkms-sprtcrd/ + /train-sandbox/ + /sensitive-font/ + /yt-rhythm/ + /shot-bank/ + /comic-forge/ + /dopamine_calc/ + /dopamine-slot/ + /tmmn-house/ + /toio/ + /yt-dlp-lab/ + /yachiyo/)
+      - name: Assemble site (root static page + /mixer/ + /make-medley/ + /media-vault/ + /gkms-sprtcrd/ + /train-sandbox/ + /sensitive-font/ + /yt-rhythm/ + /shot-bank/ + /comic-forge/ + /dopamine_calc/ + /dopamine-slot/ + /tmmn-house/ + /toio/ + /yt-dlp-lab/ + /yachiyo/ + /dopa-drop/)
         run: |
           mkdir -p _site/mixer _site/make-medley _site/media-vault _site/gkms-sprtcrd _site/train-sandbox _site/sensitive-font _site/yt-rhythm _site/shot-bank _site/comic-forge _site/dopamine_calc _site/dopamine-slot
           cp index.html style.css _site/
@@ -114,6 +114,8 @@ jobs:
           cp -r yt-dlp-lab _site/yt-dlp-lab
           # yachiyo（宵の海）もビルド不要。manifest とアイコンを含むのでまるごと運ぶ
           cp -r yachiyo _site/yachiyo
+          # dopa-drop（ドパドパ玉落とし）は index.html だけで動く
+          mkdir -p _site/dopa-drop && cp dopa-drop/index.html _site/dopa-drop/
 
       - uses: actions/upload-pages-artifact@v3
         with:
